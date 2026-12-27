@@ -72,15 +72,15 @@ textarea{font:inherit;width:100%;padding:12px;border:1px solid #beccdc;border-ra
  --n-control:44px;--n-icon:36px;--n-round:8px;--n-panel:16px;--n-pill:99rem;
  --n-max:80rem;--n-field:44rem;--n-reader:68rem;--n-wide:94rem;
  --n-bg:#f1f5fa;--n-paper:#fff;--n-ink:#14243b;--n-muted:#52657e;--n-line:#d1dce9;
- --n-accent:#155aca;--n-fill:#155aca;--n-on:#fff;--n-soft:#e6efff;--n-orange:#994600;--n-purple:#6840b6;
- --n-border:1px solid var(--n-line);--n-focus:3px solid #408aff;--n-gutter:var(--n-3);
+ --n-accent:#155aca;--n-fill:#155aca;--n-fill-hover:#124ca9;--n-fill-pressed:#103d89;--n-on:#fff;--n-control-line:#71839b;--n-soft:#e6efff;--n-orange:#994600;--n-purple:#6840b6;
+ --n-border:1px solid var(--n-line);--n-control-border:1px solid var(--n-control-line);--n-focus:3px solid #408aff;--n-gutter:var(--n-3);
  --n-gap:var(--n-3);--n-edit:clamp(18rem,45vh,44rem);--n-mark:2.5rem;--n-lead:1.5;
 }
 @media(min-width:600px){:root{--n-gutter:var(--n-4);--n-gap:var(--n-4)}}
 @media(min-width:840px){:root{--n-gutter:var(--n-6)}}
 @media(min-width:1200px){:root{--n-gutter:var(--n-8)}}
 @media(min-width:1600px){:root{--n-gutter:var(--n-12)}}
-:root[data-theme=dark],:root:has(body.dark){--n-bg:#101827;--n-paper:#19263a;--n-ink:#f1f6ff;--n-muted:#b4c4da;--n-line:#344760;--n-soft:#213b60;--n-accent:#91bdff;--n-orange:#ffb675;--n-purple:#c5aaff;}
+:root[data-theme=dark],:root:has(body.dark){--n-bg:#101827;--n-paper:#19263a;--n-ink:#f1f6ff;--n-muted:#b4c4da;--n-line:#344760;--n-control-line:#8799b1;--n-soft:#213b60;--n-accent:#91bdff;--n-orange:#ffb675;--n-purple:#c5aaff;}
 :root{--n-paper-white:#fff;--n-night:#101827;--n-day:#f1f5fa}
 @media screen {
 body,body button,body input,body select,body textarea{font-family:var(--n-font)}
@@ -136,6 +136,12 @@ body .photo-picker input[type=file]{position:absolute;inset:0;width:100%;height:
 @media print{.photo-picker{display:none!important}}
 
 @media screen{body h1.brand-title{display:flex;align-items:center;gap:var(--n-2)}body .brand-title img{display:block;width:var(--n-icon);height:var(--n-icon);border-radius:var(--n-round);flex:none}}
+
+@media screen {
+body :is(button,select,textarea,.picker,.photo-picker):not(:disabled){border-color:var(--n-control-line)}
+body :is(button.primary,#save,button[aria-pressed=true]):not(:disabled):hover{background:var(--n-fill-hover);color:var(--n-on);border-color:var(--n-fill-hover)}
+body :is(button.primary,#save,button[aria-pressed=true]):not(:disabled):active{background:var(--n-fill-pressed);color:var(--n-on)}
+}
 /* NUC:end */</style>
 <link rel="icon" type="image/png" sizes="32x32" href="./yejiang-32.png">
 <link id="brand-favicon" rel="icon" type="image/svg+xml" href="./yejiang-light.svg">
