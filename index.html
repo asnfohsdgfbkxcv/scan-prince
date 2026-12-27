@@ -142,7 +142,9 @@ body :is(button,select,textarea,.picker,.photo-picker):not(:disabled){border-col
 body :is(button.primary,#save,button[aria-pressed=true]):not(:disabled):hover{background:var(--n-fill-hover);color:var(--n-on);border-color:var(--n-fill-hover)}
 body :is(button.primary,#save,button[aria-pressed=true]):not(:disabled):active{background:var(--n-fill-pressed);color:var(--n-on)}
 }
-/* NUC:end */</style>
+/* NUC:end */
+body footer .feedback-contact{margin-top:var(--n-2)}
+</style>
 <link rel="icon" type="image/png" sizes="32x32" href="./yejiang-32.png">
 <link id="brand-favicon" rel="icon" type="image/svg+xml" href="./yejiang-light.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./yejiang-180.png">
@@ -175,7 +177,7 @@ body :is(button.primary,#save,button[aria-pressed=true]):not(:disabled):active{b
 <label>亮度<input type="range" min="-100" max="100" value="0"><output>0</output></label><label>对比度<input type="range" min="-50" max="50" value="0"><output>0</output></label><label>阴影<input type="range" min="-100" max="100" value="0"><output>0</output></label>
 <div class="row"><button class="auto">自动校正亮度</button><button class="reset">恢复原色</button></div></fieldset></div></div></article>
 </template>
-<footer><p><a href="https://github.com/asnfohsdgfbkxcv" target="_blank" rel="noopener noreferrer">作者主页 · @asnfohsdgfbkxcv</a>　·　v3.0</p>支持浏览器可解码的照片、截图和扫描图片。建议使用 JPG、PNG 或 WebP。打印请选择对应纸张、实际大小（100%），关闭页眉页脚。</footer>
+<footer><p><a href="https://github.com/asnfohsdgfbkxcv" target="_blank" rel="noopener noreferrer">作者主页 · @asnfohsdgfbkxcv</a>　·　v3.0</p>支持浏览器可解码的照片、截图和扫描图片。建议使用 JPG、PNG 或 WebP。打印请选择对应纸张、实际大小（100%），关闭页眉页脚。<p class="feedback-contact">有功能建议、使用问题或改进想法？<a href="mailto:qishan11@outlook.com">邮箱联系我</a>。</p></footer>
 <script>
 'use strict';
 
