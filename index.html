@@ -106,7 +106,7 @@ body .grid>div:last-child{background:var(--n-bg);padding:var(--n-4);border-radiu
 body .result{background:var(--n-paper)}
 body .empty{background:var(--n-soft);color:var(--n-accent)}
 @media(max-width:839px){body .grid{grid-template-columns:minmax(0,1fr);gap:var(--n-3)}header>div:first-child{width:100%}body header nav{justify-content:flex-start}}
-@media(max-width:599px){body .types{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}body .types button{padding-inline:var(--n-1)}body #mode{max-width:70%}body #size{width:100%}}
+@media(max-width:599px){body .types{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}body .types button{padding-inline:var(--n-1)}body #mode{max-width:100%}body #size{width:100%}}
 }
 @media screen {
 html[data-theme=dark]{color-scheme:dark}
@@ -142,6 +142,16 @@ body :is(button,select,textarea,.picker,.photo-picker):not(:disabled){border-col
 body :is(button.primary,#save,button[aria-pressed=true]):not(:disabled):hover{background:var(--n-fill-hover);color:var(--n-on);border-color:var(--n-fill-hover)}
 body :is(button.primary,#save,button[aria-pressed=true]):not(:disabled):active{background:var(--n-fill-pressed);color:var(--n-on)}
 }
+
+/* Keep native select popups and the closed control in the same theme. */
+@media screen {
+body select{color-scheme:inherit;background:var(--n-paper);color:var(--n-ink)}
+body select:not(:disabled):hover,body select:not(:disabled):focus-visible{background:var(--n-soft);color:var(--n-ink);border-color:var(--n-accent)}
+body select:disabled{background:var(--n-bg);color:var(--n-muted);border-color:var(--n-control-line);cursor:default}
+body select option,body select optgroup{background:var(--n-paper);color:var(--n-ink)}
+body select option:checked,body select option:not(:disabled):hover{background:var(--n-soft);color:var(--n-ink)}
+body select option:disabled,body select optgroup:disabled{background:var(--n-paper);color:var(--n-muted)}
+}
 /* NUC:end */
 body footer .feedback-contact{margin-top:var(--n-2)}
 </style>
@@ -152,7 +162,7 @@ body footer .feedback-contact{margin-top:var(--n-2)}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="application-name" content="随手扫">
 <meta name="theme-color" content="#155aca">
-<link rel="manifest" href="./nuc26.webmanifest?v=3.0.2">
+<link rel="manifest" href="./nuc26.webmanifest?v=3.0.3">
 </head><body>
 <header><div><h1 class="brand-title"><img id="brand-logo" src="./yejiang-light.svg" alt="" width="36" height="36">随手扫</h1><select id="appearance" aria-label="显示主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select><p><strong id="toolName">身份证正反面打印</strong> · 本机处理，照片不上传</p></div>
 <section class="types" role="group" aria-label="扫描模式"><button id="doc">整页扫描</button><button id="biz">名片</button><button id="identity" aria-pressed="true">身份证</button><button id="bank" aria-pressed="false">银行卡</button></section>
@@ -177,7 +187,7 @@ body footer .feedback-contact{margin-top:var(--n-2)}
 <label>亮度<input type="range" min="-100" max="100" value="0"><output>0</output></label><label>对比度<input type="range" min="-50" max="50" value="0"><output>0</output></label><label>阴影<input type="range" min="-100" max="100" value="0"><output>0</output></label>
 <div class="row"><button class="auto">自动校正亮度</button><button class="reset">恢复原色</button></div></fieldset></div></div></article>
 </template>
-<footer><p><a href="https://github.com/asnfohsdgfbkxcv" target="_blank" rel="noopener noreferrer">作者主页 · @asnfohsdgfbkxcv</a>　·　v3.0.2</p>支持浏览器可解码的照片、截图和扫描图片。建议使用 JPG、PNG 或 WebP。打印请选择对应纸张、实际大小（100%），关闭页眉页脚。<p class="feedback-contact">有功能建议、使用问题或改进想法？<a href="mailto:qishan11@outlook.com">邮箱联系我</a>。</p></footer>
+<footer><p><a href="https://github.com/asnfohsdgfbkxcv" target="_blank" rel="noopener noreferrer">作者主页 · @asnfohsdgfbkxcv</a>　·　v3.0.3</p>支持浏览器可解码的照片、截图和扫描图片。建议使用 JPG、PNG 或 WebP。打印请选择对应纸张、实际大小（100%），关闭页眉页脚。<p class="feedback-contact">有功能建议、使用问题或改进想法？<a href="mailto:qishan11@outlook.com">邮箱联系我</a>。</p></footer>
 <script>
 'use strict';
 

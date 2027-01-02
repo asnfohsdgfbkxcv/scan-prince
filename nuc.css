@@ -22,7 +22,7 @@ body .grid>div:last-child{background:var(--n-bg);padding:var(--n-4);border-radiu
 body .result{background:var(--n-paper)}
 body .empty{background:var(--n-soft);color:var(--n-accent)}
 @media(max-width:839px){body .grid{grid-template-columns:minmax(0,1fr);gap:var(--n-3)}header>div:first-child{width:100%}body header nav{justify-content:flex-start}}
-@media(max-width:599px){body .types{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}body .types button{padding-inline:var(--n-1)}body #mode{max-width:70%}body #size{width:100%}}
+@media(max-width:599px){body .types{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}body .types button{padding-inline:var(--n-1)}body #mode{max-width:100%}body #size{width:100%}}
 }
 @media screen {
 html[data-theme=dark]{color-scheme:dark}
@@ -57,4 +57,14 @@ body .photo-picker input[type=file]{position:absolute;inset:0;width:100%;height:
 body :is(button,select,textarea,.picker,.photo-picker):not(:disabled){border-color:var(--n-control-line)}
 body :is(button.primary,#save,button[aria-pressed=true]):not(:disabled):hover{background:var(--n-fill-hover);color:var(--n-on);border-color:var(--n-fill-hover)}
 body :is(button.primary,#save,button[aria-pressed=true]):not(:disabled):active{background:var(--n-fill-pressed);color:var(--n-on)}
+}
+
+/* Keep native select popups and the closed control in the same theme. */
+@media screen {
+body select{color-scheme:inherit;background:var(--n-paper);color:var(--n-ink)}
+body select:not(:disabled):hover,body select:not(:disabled):focus-visible{background:var(--n-soft);color:var(--n-ink);border-color:var(--n-accent)}
+body select:disabled{background:var(--n-bg);color:var(--n-muted);border-color:var(--n-control-line);cursor:default}
+body select option,body select optgroup{background:var(--n-paper);color:var(--n-ink)}
+body select option:checked,body select option:not(:disabled):hover{background:var(--n-soft);color:var(--n-ink)}
+body select option:disabled,body select optgroup:disabled{background:var(--n-paper);color:var(--n-muted)}
 }
